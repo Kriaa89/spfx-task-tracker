@@ -1,0 +1,313 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.taskTracker {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.header {
+  margin-bottom: 20px;
+
+  h2 {
+    color: "[theme:themePrimary, default: #0078d4]";
+    color: var(--themePrimary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 16px;
+    color: "[theme:bodySubtext, default: #605e5c]";
+    color: var(--bodySubtext);
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 8px;
+}.addButton {
+  background-color: "[theme:themePrimary, default: #0078d4]";
+  background-color: var(--themePrimary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background-color: "[theme:themeDark, default: #005a9e]";
+    background-color: var(--themeDark);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.error {
+  background-color: #fee;
+  border: 1px solid #f88;
+  color: #c00;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+
+  button {
+    background: none;
+    border: none;
+    color: #c00;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+}
+
+.taskForm {
+  background-color: "[theme:bodyStandoutBackground, default: #faf9f8]";
+  background-color: var(--bodyStandoutBackground);
+  border: 1px solid "[theme:neutralLight, default: #edebe9]";
+  border: 1px solid var(--neutralLight);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 20px;
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: "[theme:themePrimary, default: #0078d4]";
+    color: var(--themePrimary);
+  }
+}
+
+.formGroup {
+  margin-bottom: 12px;
+
+  label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+    color: "[theme:bodyText, default: #323130]";
+    color: var(--bodyText);
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid "[theme:neutralTertiary, default: #a19f9d]";
+    border: 1px solid var(--neutralTertiary);
+    border-radius: 4px;
+    font-size: 14px;
+
+    &:focus {
+      outline: none;
+      border-color: "[theme:themePrimary, default: #0078d4]";
+      border-color: var(--themePrimary);
+    }
+
+    &:disabled {
+      background-color: "[theme:neutralLighter, default: #f3f2f1]";
+      background-color: var(--neutralLighter);
+      opacity: 0.7;
+    }
+  }
+}
+
+.formActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.saveButton, .cancelButton {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.saveButton {
+  background-color: "[theme:themePrimary, default: #0078d4]";
+  background-color: var(--themePrimary);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: "[theme:themeDark, default: #005a9e]";
+    background-color: var(--themeDark);
+  }
+}
+
+.cancelButton {
+  background-color: "[theme:neutralLight, default: #edebe9]";
+  background-color: var(--neutralLight);
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+
+  &:hover:not(:disabled) {
+    background-color: "[theme:neutralTertiary, default: #a19f9d]";
+    background-color: var(--neutralTertiary);
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: "[theme:bodySubtext, default: #605e5c]";
+  color: var(--bodySubtext);
+  font-style: italic;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px;
+  color: "[theme:bodySubtext, default: #605e5c]";
+  color: var(--bodySubtext);
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taskItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid "[theme:neutralLight, default: #edebe9]";
+  border: 1px solid var(--neutralLight);
+  border-radius: 4px;
+  background-color: white;
+
+  &.todo {
+    border-left: 4px solid #0078d4;
+  }
+
+  &.inprogress {
+    border-left: 4px solid #ffaa00;
+  }
+
+  &.done {
+    border-left: 4px solid #107c10;
+    opacity: 0.8;
+  }
+}
+
+.taskContent {
+  flex: 1;
+
+  h4 {
+    margin: 0 0 8px 0;
+    color: "[theme:bodyText, default: #323130]";
+    color: var(--bodyText);
+  }
+}
+
+.taskMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: "[theme:bodySubtext, default: #605e5c]";
+  color: var(--bodySubtext);
+}
+
+.status {
+  font-weight: 600;
+}
+
+.dueDate {
+  font-style: italic;
+}
+
+.taskActions {
+  display: flex;
+  gap: 8px;
+}
+
+.editButton, .deleteButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 16px;
+
+  &:hover {
+    background-color: "[theme:neutralLighter, default: #f3f2f1]";
+    background-color: var(--neutralLighter);
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+
+// Calendar sync styles
+.checkboxLabel {
+  display: flex !important;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+
+  input[type="checkbox"] {
+    width: auto !important;
+    margin-right: 8px;
+    margin-bottom: 0;
+  }
+}
+
+.helpText {
+  font-size: 0.85em;
+  color: "[theme:bodySubtext, default: #605e5c]";
+  color: var(--bodySubtext);
+  font-style: italic;
+}
+
+.syncStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85em;
+  margin-left: 8px;
+
+  &.synced {
+    color: "[theme:semanticColors.successIcon, default: #107c10]";
+    color: var(--palette-green);
+  }
+
+  &.syncing {
+    color: "[theme:themePrimary, default: #0078d4]";
+    color: var(--themePrimary);
+  }
+}
